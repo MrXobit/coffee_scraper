@@ -1,0 +1,531 @@
+[
+  {
+    "roasterId": "5aa3e800-13cd-11f0-8e4a-a58d7294a511",
+    "roasterName": "L'Arbre a Cafe",
+    "beans": [
+      {
+        "name": "Mariposa Monarca Coffee Globe",
+        "country": "Pérou",
+        "flavours": [
+          "Floral",
+          "pêche",
+          "raisin",
+          "chocolat au lait"
+        ],
+        "roast_level": "Léger",
+        "price": "229,00€ par kg / 1,83€ par tasse",
+        "weight": "100G, 250G, 1KG",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/mariposa-monarca-coffee-globe"
+      },
+      {
+        "name": "Mariposa Atlas Coffee Globe",
+        "country": "Pérou",
+        "flavours": [
+          "Fruits confits",
+          "pêche",
+          "miel"
+        ],
+        "variety": "Java",
+        "price": "259,00€ par kg / 2,07€ par tasse",
+        "weight": "100G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/mariposa-atlas-coffee-globe"
+      },
+      {
+        "name": "Cristal Coffee Globe",
+        "country": "Pérou",
+        "farm": "finca Mariposa",
+        "flavours": [
+          "Pamplemousse",
+          "rose",
+          "jasmin",
+          "fruits jaunes"
+        ],
+        "altitude": "plus de 1900 mètres",
+        "price": "29,90 €",
+        "weight": "100G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/mariposa-cristal-coffee-globe"
+      },
+      {
+        "name": "Au cœur de la forêt",
+        "country": "Panama",
+        "variety": "Catuaï",
+        "flavours": [
+          "Citrus",
+          "papaye",
+          "mangue",
+          "datte",
+          "raisin"
+        ],
+        "price": "24,90 €",
+        "weight": "100G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/au-coeur-de-la-foret-1"
+      },
+      {
+        "name": "Echo Coffee Globe",
+        "country": "Panama",
+        "flavours": [
+          "Jasmin",
+          "bergamote",
+          "pêche"
+        ],
+        "price": "49,90 €",
+        "weight": "100G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/echo"
+      },
+      {
+        "name": "Terroir Coffee Globe",
+        "country": "Panama",
+        "flavours": [
+          "Framboise",
+          "orange sanguine",
+          "jasmin"
+        ],
+        "price": "41,90 €",
+        "weight": "100G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/terroir-1"
+      },
+      {
+        "name": "Autour du volcan",
+        "country": "Panama",
+        "flavours": [
+          "Framboise",
+          "raisin"
+        ],
+        "price": "349,00€ par kg / 2,79€ par tasse",
+        "weight": "100G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/autour-du-volcan-1"
+      },
+      {
+        "name": "Blue Mariposa",
+        "country": "Pérou",
+        "flavours": [
+          "Chocolat blanc",
+          "fruits jaunes",
+          "amande fraîche"
+        ],
+        "variety": "Paraneima",
+        "roast_level": "Léger",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/blue-mariposa-1"
+      },
+      {
+        "name": "Gera",
+        "country": "Ethiopia",
+        "region": "Guji",
+        "farm": "Golden Farm",
+        "flavours": [
+          "Fruits jaunes",
+          "fruits rouges",
+          "épices"
+        ],
+        "altitude": "2100 mètres",
+        "roast_level": "Léger",
+        "price": "9,00 €",
+        "weight": "125G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/gera"
+      },
+      {
+        "name": "Soko",
+        "country": "Ethiopia",
+        "region": "Guji",
+        "farm": "Golden Farm",
+        "flavours": [
+          "Jasmin",
+          "fleur de caféier",
+          "pêche"
+        ],
+        "altitude": "2100 mètres",
+        "roast_level": "Léger",
+        "price": "9,00 €",
+        "weight": "125G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/soko"
+      },
+      {
+        "name": "Flhor HONDURAS",
+        "country": "Honduras",
+        "region": "Marcala",
+        "flavours": [
+          "Cacao",
+          "Noix",
+          "Amande",
+          "Vanille"
+        ],
+        "price": "34,00 € - 68,00 €",
+        "weight": "125G, 250G, 1KG",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/fhlor-1"
+      },
+      {
+        "name": "Canopée",
+        "flavours": [
+          "Chocolat noir",
+          "Fruits secs",
+          "Vanille"
+        ],
+        "price": "7,50 €",
+        "weight": "125G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/nouvel-assemblage-canopee"
+      },
+      {
+        "name": "Notre assemblage signature 100% biodynamique",
+        "flavours": [
+          "Chocolaté",
+          "Caramel",
+          "Fruits à coque",
+          "Datte"
+        ],
+        "price": "8,00 €",
+        "weight": "125G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/source"
+      },
+      {
+        "name": "Gédéo",
+        "country": "Ethiopia",
+        "region": "Yargacheffe",
+        "farm": "Suke",
+        "flavours": [
+          "Fruits rouges",
+          "Vanille",
+          "Sucre de canne"
+        ],
+        "process": "natural",
+        "altitude": "2000 à 2150m",
+        "roast_level": "Léger",
+        "price": "38,00 € - 76,00 €",
+        "weight": "125G, 250G, 1KG",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/gedeo-naturel"
+      },
+      {
+        "name": "Origine",
+        "country": "Pérou, Honduras",
+        "flavours": [
+          "Cacao",
+          "Noisette",
+          "Caramel",
+          "Sucre brun"
+        ],
+        "price": "7,50 €",
+        "weight": "125G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/nouvel-assemblage-origine"
+      },
+      {
+        "name": "Gramo de oro - décaféiné",
+        "country": "Pérou",
+        "flavours": [
+          "Chocolat au lait",
+          "Cardamome",
+          "Vanille"
+        ],
+        "price": "8,50 €",
+        "weight": "125G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/decafeine"
+      },
+      {
+        "name": "Canopée",
+        "country": "Honduras, Peru, Ethiopia, Tanzania",
+        "flavours": [
+          "Chocolat noir",
+          "Fruits secs",
+          "Vanille"
+        ],
+        "price": "17,90 €",
+        "weight": "20 CAPSULES",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/canopee-en-capsule"
+      },
+      {
+        "name": "Origine",
+        "country": "Pérou, Honduras",
+        "flavours": [
+          "Cacao",
+          "Noisette",
+          "Caramel",
+          "Sucre brun"
+        ],
+        "price": "17,90 €",
+        "weight": "20 CAPSULES",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/origine-en-capsule"
+      },
+      {
+        "name": "Gramo de oro",
+        "country": "MEXIQUE",
+        "flavours": [
+          "Chocolat au lait",
+          "Cardamome",
+          "Vanille"
+        ],
+        "process": "Swiss Water Process",
+        "price": "39,80 € - 59,70 €",
+        "weight": "20 CAPSULES",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/decafeine-en-capsule"
+      },
+      {
+        "name": "Un assortiment 100% bio pour s'initier au café de spécialité",
+        "flavours": [
+          "Chocolaté",
+          "Fruité"
+        ],
+        "altitude": "En fonction des cafés",
+        "price": "22,30 €",
+        "weight": "3 X 125G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/assortiment-initiation"
+      },
+      {
+        "name": "Gédéo",
+        "country": "Ethiopia",
+        "region": "Yargacheffe",
+        "flavours": [
+          "Fruits rouges",
+          "Vanille",
+          "Sucre de canne"
+        ],
+        "process": "natural",
+        "altitude": "2000 à 2150m",
+        "price": "21,90 €",
+        "weight": "20 CAPSULES",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/copie-de-gedeo"
+      },
+      {
+        "name": "Assortiment Eveil",
+        "flavours": [
+          "Chocolaté",
+          "Fruité"
+        ],
+        "altitude": "En fonction des cafés",
+        "price": "51,30 €",
+        "weight": "3 X 125G + LIVRE",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/assortiment-eveil"
+      },
+      {
+        "name": "Canopée",
+        "country": "Honduras, Peru, Tanzania, Ethiopia",
+        "flavours": [
+          "Chocolaté",
+          "Fruité",
+          "Floral",
+          "Acidulé"
+        ],
+        "price": "48,95 €",
+        "weight": "6 X 125G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/assortiment-degustation-decouverte"
+      },
+      {
+        "name": "Bourbon Pointu",
+        "country": "Réunion",
+        "flavours": [
+          "Cerise",
+          "Framboise",
+          "Abricot",
+          "Vanille"
+        ],
+        "variety": "Laurina",
+        "roast_level": "Léger",
+        "weight": "moins de 400kg par an",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/bourbon-pointu-grand-cru"
+      },
+      {
+        "name": "Saio ETHIOPIE",
+        "country": "Ethiopia",
+        "region": "Sidama",
+        "flavours": [
+          "Pêche",
+          "thé noir",
+          "fleurs blanches",
+          "agrumes"
+        ],
+        "price": "9,50 €",
+        "weight": "125G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/saio"
+      },
+      {
+        "name": "Sudan Rume",
+        "country": "Sudan",
+        "farm": "Finca Inmaculada",
+        "flavours": [
+          "Fruits rouges",
+          "fraises des bois",
+          "truffe",
+          "miel"
+        ],
+        "variety": "arabica",
+        "price": "379,00 €",
+        "weight": "100G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/sudan-rume-1"
+      },
+      {
+        "name": "Emporio Poppo",
+        "country": "Panama",
+        "flavours": [
+          "Lavande",
+          "rose",
+          "raisin"
+        ],
+        "process": "Honey",
+        "price": "38,90 €",
+        "weight": "100G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/emporio-poppo-1"
+      },
+      {
+        "name": "Coffret Quintessence",
+        "country": "Panama",
+        "region": "Boquete",
+        "producer": "Jamison Savage, Ratibor, Tessie Hartmann, Graciano Cruz",
+        "flavours": [
+          "Framboise",
+          "Bergamote",
+          "Lavande",
+          "Rose",
+          "Papaye"
+        ],
+        "variety": "Geisha",
+        "price": "160,00 €",
+        "weight": "100g",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/coffret-quintessence"
+      },
+      {
+        "name": "Coffret Métamorphose",
+        "country": "Pérou",
+        "farm": "Finca Mariposa",
+        "flavours": [
+          "Fruité",
+          "Floral"
+        ],
+        "price": "85,00 €",
+        "weight": "100g",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/coffret-metamorphose"
+      },
+      {
+        "name": "Coffret Illumination",
+        "country": "Panama, Pérou",
+        "flavours": [
+          "Fruité",
+          "Floral"
+        ],
+        "price": "135,00 €",
+        "weight": "100g",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/coffret-illumination"
+      },
+      {
+        "name": "Radiance Coffee Globe",
+        "country": "Panama",
+        "flavours": [
+          "Nectarine",
+          "grenade",
+          "thé noir"
+        ],
+        "price": "52,90 €",
+        "weight": "100G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/radiance"
+      },
+      {
+        "name": "Timanà",
+        "country": "Colombia",
+        "flavours": [
+          "Chocolat au lait",
+          "pamplemousse",
+          "mirabelle"
+        ],
+        "price": "9,50 €",
+        "weight": "125G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/timana"
+      },
+      {
+        "name": "Réserve Agua Coffee Globe",
+        "country": "Panama",
+        "farm": "Mi Finquita",
+        "producer": "Tessie et Ratibor Hartmann",
+        "flavours": [
+          "Jasmin",
+          "fleur de mûrier et de caféier",
+          "citrus"
+        ],
+        "price": "499,00 €",
+        "weight": "100G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/reserve-agua-coffee-globe"
+      },
+      {
+        "name": "Gramo de oro",
+        "country": "Pérou",
+        "flavours": [
+          "Chocolat au lait",
+          "Cardamome",
+          "Vanille"
+        ],
+        "process": "Swiss Water Process",
+        "price": "12,00 €",
+        "weight": "12 DOSETTES",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/gramo-de-oro-en-dosettes-reniala-by-larbre-a-cafe"
+      },
+      {
+        "name": "Origine",
+        "country": "Pérou, Honduras",
+        "flavours": [
+          "Cacao",
+          "Noisette",
+          "Caramel",
+          "Sucre brun"
+        ],
+        "price": "10,20 €",
+        "weight": "12 DOSETTES",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/origine-en-dosettes-reniala-by-larbre-a-cafe"
+      },
+      {
+        "name": "Gera en dosettes Reniala by L'Arbre à Café",
+        "country": "Ethiopia",
+        "region": "Guji",
+        "farm": "Golden Farm",
+        "flavours": [
+          "Fruits jaunes",
+          "fruits rouges",
+          "épices"
+        ],
+        "altitude": "2100 mètres",
+        "roast_level": "Léger",
+        "price": "47,50 €",
+        "weight": "12 DOSETTES",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/gera-en-dosettes-reniala-by-larbre-a-cafe"
+      },
+      {
+        "name": "Amarillo en dosettes Reniala by L'Arbre à Café",
+        "country": "Panama",
+        "flavours": [
+          "Fleur d'oranger",
+          "papaye",
+          "poire"
+        ],
+        "price": "19,20 €",
+        "weight": "12 DOSETTES",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/amarillo-en-dosettes-reniala-by-larbre-a-cafe"
+      },
+      {
+        "name": "Flhor en dosettes Reniala by L'Arbre à Café",
+        "country": "Honduras",
+        "flavours": [
+          "Cacao",
+          "Noix",
+          "Amande",
+          "Vanille"
+        ],
+        "roast_level": "Léger",
+        "price": "11,40 €",
+        "weight": "12 DOSETTES",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/flhor-en-dosettes-reniala-by-larbre-a-cafe"
+      },
+      {
+        "name": "Reniala",
+        "price": "102,20 €",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/kit-decouverte-offre-de-lancement-reniala"
+      },
+      {
+        "name": "Saqülew",
+        "country": "Guatemala",
+        "region": "Huehuetenango",
+        "flavours": [
+          "Chocolat au lait",
+          "amande",
+          "fruits cuits"
+        ],
+        "price": "9,00 €",
+        "weight": "125G",
+        "source_url": "https://www.larbreacafe.com/collections/cafes/products/saqulew"
+      }
+    ]
+  }
+]

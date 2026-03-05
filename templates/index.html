@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☕ Coffee Scraper</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.min.js"></script>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --bg2: #161b22;
+            --bg3: #21262d;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --text2: #8b949e;
+            --green: #3fb950;
+            --yellow: #d29922;
+            --red: #f85149;
+            --blue: #58a6ff;
+            --purple: #a371f7;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-idle { background: var(--bg3); color: var(--text2); }
+        .status-running { background: var(--blue); color: white; animation: pulse 1.5s infinite; }
+        .status-done { background: var(--green); color: white; }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .stat-label {
+            color: var(--text2);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        .stat-value.success { color: var(--green); }
+        .stat-value.failed { color: var(--red); }
+        .stat-value.speed { color: var(--purple); }
+        
+        /* Progress */
+        .progress-bar {
+            height: 8px;
+            background: var(--bg3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--purple));
+            transition: width 0.3s ease;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--bg2);
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: var(--text2);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .tab:hover {
+            color: var(--text);
+            background: var(--bg3);
+        }
+        
+        .tab.active {
+            background: var(--bg3);
+            color: var(--text);
+        }
+        
+        .tab-count {
+            background: var(--border);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+        
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Logs */
+        .logs-container {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            height: 500px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logs-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logs-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+        }
+        
+        .log-entry {
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-bottom: 2px;
+            display: flex;
+            gap: 12px;
+        }
+        
+        .log-entry:hover {
+            background: var(--bg3);
+        }
+        
+        .log-time {
+            color: var(--text2);
+            flex-shrink: 0;
+        }
+        
+        .log-level {
+            font-weight: 600;
+            flex-shrink: 0;
+            width: 50px;
+        }
+        
+        .log-level.INFO { color: var(--blue); }
+        .log-level.OK { color: var(--green); }
+        .log-level.WARN { color: var(--yellow); }
+        .log-level.ERROR { color: var(--red); }
+        
+        .log-msg {
+            word-break: break-all;
+        }
+        
+        /* Results */
+        .results-grid {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .roaster-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .roaster-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .roaster-header:hover {
+            background: var(--bg3);
+        }
+        
+        .roaster-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .roaster-count {
+            background: var(--green);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .beans-list {
+            display: none;
+            padding: 12px;
+        }
+        
+        .beans-list.open {
+            display: block;
+        }
+        
+        .bean-item {
+            background: var(--bg3);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .bean-name {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--blue);
+        }
+        
+        .bean-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .bean-tag {
+            background: var(--bg);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text2);
+        }
+        
+        .bean-tag.country { border-left: 3px solid var(--green); }
+        .bean-tag.process { border-left: 3px solid var(--purple); }
+        .bean-tag.price { border-left: 3px solid var(--yellow); }
+        
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: var(--green);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2ea043;
+        }
+        
+        .btn-primary:disabled {
+            background: var(--bg3);
+            color: var(--text2);
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background: var(--bg3);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .input-group input {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 16px;
+            color: var(--text);
+            font-size: 14px;
+            width: 200px;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--blue);
+        }
+        
+        /* Current */
+        .current-info {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+        
+        .current-label {
+            font-size: 12px;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .current-value {
+            font-size: 14px;
+            word-break: break-all;
+        }
+        
+        /* Config Panel */
+        .config-panel {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        
+        .config-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .config-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .config-row:last-child {
+            border-bottom: none;
+        }
+        
+        .config-label {
+            font-weight: 500;
+        }
+        
+        .config-desc {
+            font-size: 12px;
+            color: var(--text2);
+        }
+        
+        .config-input {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: var(--text);
+            width: 120px;
+            text-align: right;
+        }
+        
+        /* Animation for new items */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .log-entry.new {
+            animation: slideIn 0.3s ease;
+        }
+        
+        .bean-item.new {
+            animation: slideIn 0.3s ease;
+            border: 1px solid var(--green);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">☕ Coffee Scraper</div>
+            <div id="status-badge" class="status-badge status-idle">Idle</div>
+        </header>
+        
+        <div class="controls">
+            <div class="input-group">
+                <input type="text" id="input-file" value="input.json" placeholder="Input file">
+            </div>
+            <button class="btn btn-primary" id="start-btn" onclick="startScraper()">
+                ▶ Start Scraping
+            </button>
+            <button class="btn btn-secondary" onclick="clearLogs()">
+                🗑 Clear Logs
+            </button>
+            <button class="btn btn-secondary" onclick="exportResults()">
+                📥 Export JSON
+            </button>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Progress</div>
+                <div class="stat-value"><span id="stat-success">0</span> / <span id="stat-total">0</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Success Rate</div>
+                <div class="stat-value success" id="stat-rate">0%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Failed</div>
+                <div class="stat-value failed" id="stat-failed">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Speed</div>
+                <div class="stat-value speed" id="stat-speed">0/s</div>
+            </div>
+        </div>
+        
+        <div class="current-info" id="current-info" style="display: none;">
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px;">
+                <div>
+                    <div class="current-label">Current Roaster</div>
+                    <div class="current-value" id="current-roaster">-</div>
+                </div>
+                <div>
+                    <div class="current-label">Current URL</div>
+                    <div class="current-value" id="current-url">-</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('logs')">
+                📋 Logs <span class="tab-count" id="logs-count">0</span>
+            </button>
+            <button class="tab" onclick="switchTab('results')">
+                ☕ Results <span class="tab-count" id="results-count">0</span>
+            </button>
+            <button class="tab" onclick="switchTab('config')">
+                ⚙️ Config
+            </button>
+        </div>
+        
+        <div id="tab-logs" class="tab-content active">
+            <div class="logs-container">
+                <div class="logs-header">
+                    <span>Live Logs</span>
+                    <label>
+                        <input type="checkbox" id="auto-scroll" checked> Auto-scroll
+                    </label>
+                </div>
+                <div class="logs-list" id="logs-list"></div>
+            </div>
+        </div>
+        
+        <div id="tab-results" class="tab-content">
+            <div class="results-grid" id="results-grid"></div>
+        </div>
+        
+        <div id="tab-config" class="tab-content">
+            <div class="config-panel">
+                <div class="config-title">Scraper Configuration</div>
+                
+                <div class="config-row">
+                    <div>
+                        <div class="config-label">Max Concurrent</div>
+                        <div class="config-desc">Number of parallel browser tabs</div>
+                    </div>
+                    <input type="number" class="config-input" id="config-concurrent" value="5" min="1" max="10">
+                </div>
+                
+                <div class="config-row">
+                    <div>
+                        <div class="config-label">Timeout (ms)</div>
+                        <div class="config-desc">Page load timeout</div>
+                    </div>
+                    <input type="number" class="config-input" id="config-timeout" value="30000" min="5000" max="120000" step="5000">
+                </div>
+                
+                <div class="config-row">
+                    <div>
+                        <div class="config-label">Output File</div>
+                        <div class="config-desc">Results will be saved here</div>
+                    </div>
+                    <input type="text" class="config-input" id="config-output" value="beans.json" style="width: 200px;">
+                </div>
+                
+                <button class="btn btn-primary" style="margin-top: 20px;" onclick="saveConfig()">
+                    💾 Save Config
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const socket = io();
+        let logs = [];
+        let results = [];
+        let startTime = null;
+        
+        // Socket events
+        socket.on('connect', () => {
+            console.log('Connected to server');
+        });
+        
+        socket.on('update', (data) => {
+            if (data.type === 'log') {
+                addLog(data.data);
+            } else if (data.type === 'result') {
+                updateResults();
+            } else if (data.type === 'stats') {
+                updateStats(data.data);
+            } else if (data.type === 'logs') {
+                data.data.forEach(log => addLog(log, false));
+            }
+        });
+        
+        // Add log entry
+        function addLog(entry, animate = true) {
+            logs.push(entry);
+            const list = document.getElementById('logs-list');
+            
+            const div = document.createElement('div');
+            div.className = `log-entry ${animate ? 'new' : ''}`;
+            div.innerHTML = `
+                <span class="log-time">${entry.time}</span>
+                <span class="log-level ${entry.level}">${entry.level}</span>
+                <span class="log-msg">${escapeHtml(entry.msg)}</span>
+            `;
+            list.appendChild(div);
+            
+            // Auto-scroll
+            if (document.getElementById('auto-scroll').checked) {
+                list.scrollTop = list.scrollHeight;
+            }
+            
+            // Limit logs
+            while (list.children.length > 500) {
+                list.removeChild(list.firstChild);
+            }
+            
+            document.getElementById('logs-count').textContent = logs.length;
+        }
+        
+        // Update stats
+        function updateStats(stats) {
+            document.getElementById('stat-total').textContent = stats.total;
+            document.getElementById('stat-success').textContent = stats.success;
+            document.getElementById('stat-failed').textContent = stats.failed;
+            
+            const progress = stats.total > 0 ? (stats.success / stats.total * 100) : 0;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            const rate = stats.total > 0 ? ((stats.success / stats.total) * 100).toFixed(1) : 0;
+            document.getElementById('stat-rate').textContent = rate + '%';
+            
+            // Speed
+            if (stats.start_time && stats.status === 'running') {
+                const elapsed = (Date.now() / 1000) - stats.start_time;
+                const speed = elapsed > 0 ? (stats.success / elapsed).toFixed(1) : 0;
+                document.getElementById('stat-speed').textContent = speed + '/s';
+            }
+            
+            // Status badge
+            const badge = document.getElementById('status-badge');
+            badge.className = `status-badge status-${stats.status}`;
+            badge.textContent = stats.status.charAt(0).toUpperCase() + stats.status.slice(1);
+            
+            // Current info
+            const currentInfo = document.getElementById('current-info');
+            if (stats.status === 'running') {
+                currentInfo.style.display = 'block';
+                document.getElementById('current-roaster').textContent = stats.current_roaster || '-';
+                document.getElementById('current-url').textContent = stats.current_url || '-';
+                document.getElementById('start-btn').disabled = true;
+            } else {
+                currentInfo.style.display = 'none';
+                document.getElementById('start-btn').disabled = false;
+            }
+        }
+        
+        // Update results
+        async function updateResults() {
+            try {
+                const res = await fetch('/api/results');
+                results = await res.json();
+                renderResults();
+            } catch (e) {
+                console.error('Failed to fetch results:', e);
+            }
+        }
+        
+        // Render results
+        function renderResults() {
+            const grid = document.getElementById('results-grid');
+            grid.innerHTML = '';
+            
+            let totalBeans = 0;
+            
+            results.forEach((roaster, idx) => {
+                totalBeans += roaster.beans.length;
+                
+                const card = document.createElement('div');
+                card.className = 'roaster-card';
+                card.innerHTML = `
+                    <div class="roaster-header" onclick="toggleBeans(${idx})">
+                        <span class="roaster-name">${escapeHtml(roaster.roasterName)}</span>
+                        <span class="roaster-count">${roaster.beans.length} beans</span>
+                    </div>
+                    <div class="beans-list" id="beans-${idx}">
+                        ${roaster.beans.map(bean => `
+                            <div class="bean-item">
+                                <div class="bean-name">${escapeHtml(bean.name || 'Unknown')}</div>
+                                <div class="bean-meta">
+                                    ${bean.country ? `<span class="bean-tag country">🌍 ${escapeHtml(bean.country)}</span>` : ''}
+                                    ${bean.process ? `<span class="bean-tag process">⚙️ ${escapeHtml(bean.process)}</span>` : ''}
+                                    ${bean.price ? `<span class="bean-tag price">💰 ${escapeHtml(bean.price)}</span>` : ''}
+                                    ${bean.variety ? `<span class="bean-tag">🌱 ${escapeHtml(bean.variety)}</span>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            document.getElementById('results-count').textContent = totalBeans;
+        }
+        
+        // Toggle beans visibility
+        function toggleBeans(idx) {
+            const list = document.getElementById(`beans-${idx}`);
+            list.classList.toggle('open');
+        }
+        
+        // Switch tab
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            
+            document.querySelector(`[onclick="switchTab('${tabId}')"]`).classList.add('active');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            
+            if (tabId === 'results') {
+                updateResults();
+            }
+        }
+        
+        // Start scraper
+        async function startScraper() {
+            const inputFile = document.getElementById('input-file').value;
+            
+            try {
+                const res = await fetch('/api/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ file: inputFile })
+                });
+                
+                if (!res.ok) {
+                    const err = await res.json();
+                    alert('Error: ' + err.error);
+                }
+            } catch (e) {
+                alert('Failed to start: ' + e.message);
+            }
+        }
+        
+        // Clear logs
+        function clearLogs() {
+            logs = [];
+            document.getElementById('logs-list').innerHTML = '';
+            document.getElementById('logs-count').textContent = '0';
+        }
+        
+        // Export results
+        function exportResults() {
+            const blob = new Blob([JSON.stringify(results, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'beans_export.json';
+            a.click();
+        }
+        
+        // Save config
+        async function saveConfig() {
+            const config = {
+                max_concurrent: parseInt(document.getElementById('config-concurrent').value),
+                timeout: parseInt(document.getElementById('config-timeout').value)
+            };
+            
+            try {
+                await fetch('/api/config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(config)
+                });
+                alert('Config saved!');
+            } catch (e) {
+                alert('Failed to save: ' + e.message);
+            }
+        }
+        
+        // Escape HTML
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Poll stats
+        setInterval(async () => {
+            try {
+                const res = await fetch('/api/stats');
+                const stats = await res.json();
+                updateStats(stats);
+            } catch (e) {}
+        }, 1000);
+        
+        // Initial load
+        updateResults();
+    </script>
+</body>
+</html>
